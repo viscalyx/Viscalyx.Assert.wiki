@@ -7,7 +7,7 @@ string, here-string or array of strings.
 ## SYNTAX
 
 ```
-Assert-BlockString [[-Actual] <Object>] [-Expected] <String[]> [-Because <String>] [-DifferenceAnsi <String>]
+Assert-BlockString [[-Actual] <Object>] [-Expected] <Object> [-Because <String>] [-DifferenceAnsi <String>]
  [<CommonParameters>]
 ```
 
@@ -100,7 +100,7 @@ The expected string, here-string or array of strings that the actual value
 should match.
 
 ```yaml
-Type: String[]
+Type: Object
 Parameter Sets: (All)
 Aliases:
 
