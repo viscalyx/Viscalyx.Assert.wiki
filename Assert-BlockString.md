@@ -7,7 +7,7 @@ string, here-string or array of strings.
 ## SYNTAX
 
 ```
-Assert-BlockString [[-Actual] <Object>] [-Expected] <Object> [-Because <String>] [-DifferenceAnsi <String>]
+Assert-BlockString [[-Actual] <Object>] [-Expected] <Object> [-Because <String>] [-Highlight <String>]
  [<CommonParameters>]
 ```
 
@@ -78,23 +78,6 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -DifferenceAnsi
-An optional ANSI color code to highlight the difference between the expected
-and actual strings.
-The default value is '31m' (red text).
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: 31m
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -Expected
 The expected string, here-string or array of strings that the actual value
 should match.
@@ -107,6 +90,23 @@ Aliases:
 Required: True
 Position: 1
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Highlight
+An optional ANSI color code to highlight the difference between the expected
+and actual strings.
+The default value is '31m' (red text).
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: 31m
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
