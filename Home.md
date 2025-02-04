@@ -1,6 +1,6 @@
 # Welcome to the Viscalyx.Assert wiki
 
-<sup>*Viscalyx.Assert v0.1.1-preview0005*</sup>
+<sup>*Viscalyx.Assert v1.0.0*</sup>
 
 Here you will find all the information you need to make use of the Viscalyx.Assert.
 
