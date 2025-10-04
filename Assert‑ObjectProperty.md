@@ -1,19 +1,18 @@
 ## SYNOPSIS
-Asserts that an object contains a specified property and optionally that
-the property has a specified value.
+Asserts that an object contains a specified property.
 
 ## SYNTAX
 
 ### AssertProperty (Default)
 ```
-Assert-ObjectProperty [-Property] <String> [-Actual] <Object> [-Because <String>]
+Assert-ObjectProperty [-Property] <String> [-Actual] <Object> [-Because <String>] [-Each] [-NoTypeCheck]
  [<CommonParameters>]
 ```
 
 ### AssertValue
 ```
-Assert-ObjectProperty [-Property] <String> [-Actual] <Object> [-Value] <Object> [-Because <String>]
- [<CommonParameters>]
+Assert-ObjectProperty [-Property] <String> [-Actual] <Object> [-Value] <Object> [-Because <String>] [-Each]
+ [-NoTypeCheck] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -63,6 +62,23 @@ Assert-ObjectProperty -Property 'Count' -Actual $collection -Value 5 -Because 't
 This example asserts that `$collection` has a property named 'Count' with
 the value 5, providing a reason for the assertion.
 
+### EXAMPLE 5
+```
+$arrayOfObjects | Assert-ObjectProperty -Property 'Name' -Each
+```
+
+This example asserts that each object in the piped array has a property
+named 'Name'.
+The `-Each` parameter enables element-by-element checking.
+
+### EXAMPLE 6
+```
+Assert-ObjectProperty -Actual $myObject -Property 'Value' -Value 123 -NoTypeCheck
+```
+
+This example uses lenient type checking, so if the Value property contains
+the string '123', it will be considered equal to the number 123.
+
 ## PARAMETERS
 
 ### -Actual
@@ -93,6 +109,43 @@ Aliases:
 Required: False
 Position: Named
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Each
+When specified and the input is an array, asserts that each element in
+the array has the specified property (and optionally the specified value).
+Without this parameter, the assertion checks the array object itself.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -NoTypeCheck
+When specified, allows PowerShell type coercion when comparing values
+(e.g., allows 123 to equal '123').
+By default, value comparisons use
+strict type checking where types must match exactly.
+This parameter
+only applies when using the Value parameter.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -135,11 +188,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.Object
-###     Accepts any object via the pipeline for property inspection.
+### Accepts any object via the pipeline for property inspection.
 ## OUTPUTS
 
 ### None
-###     This command does not return any output on success.
+### This command does not return any output on success.
 ## NOTES
 
 ## RELATED LINKS

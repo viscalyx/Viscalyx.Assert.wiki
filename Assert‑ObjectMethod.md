@@ -4,7 +4,7 @@ Asserts that an object contains a specified method.
 ## SYNTAX
 
 ```
-Assert-ObjectMethod [-Method] <String> [-Actual] <Object> [-Because <String>]
+Assert-ObjectMethod [-Method] <String> [-Actual] <Object> [-Because <String>] [-Each]
  [<CommonParameters>]
 ```
 
@@ -51,6 +51,15 @@ $collection | Assert-ObjectMethod -Method 'Add'
 This example verifies that a collection object has an 'Add' method,
 which is useful when you need to ensure you can add items to a collection.
 
+### EXAMPLE 5
+```
+$arrayOfObjects | Assert-ObjectMethod -Method 'ToString' -Each
+```
+
+This example asserts that each object in the piped array has a 'ToString'
+method.
+The `-Each` parameter enables element-by-element checking.
+
 ## PARAMETERS
 
 ### -Actual
@@ -85,6 +94,24 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -Each
+When specified and the input is an array, asserts that each element in
+the array has the specified method.
+Without this parameter, the assertion
+checks the array object itself.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -Method
 The name of the method to assert exists on the object.
 
@@ -106,11 +133,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.Object
-###     Accepts any object via the pipeline for method inspection.
+### Accepts any object via the pipeline for method inspection.
 ## OUTPUTS
 
 ### None
-###     This command does not return any output on success.
+### This command does not return any output on success.
 ## NOTES
 
 ## RELATED LINKS

@@ -129,8 +129,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### System.Object
+### Accepts strings or arrays of strings via the pipeline.
 ## OUTPUTS
 
+### None. This command does not return any output on success.
 ## NOTES
 TODO: Is it possible to rename the command to `Should-BeBlockString`?
 Pester
